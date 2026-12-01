@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PlainScan</string>
+    <string name="hint">Point the camera at a QR code or barcode</string>
+    <string name="no_permission">Camera access is off. Allow it to scan live, or scan a saved image.</string>
+    <string name="no_camera">The camera isn\'t available. You can still scan a saved image.</string>
+    <string name="allow_camera">Allow camera</string>
+    <string name="pick_image">Scan an image</string>
+    <string name="reading_image">Reading the image…</string>
+    <string name="nothing_found">No code found in that image</string>
+    <string name="no_picker">No app here can pick images</string>
+    <string name="torch_on">Light on</string>
+    <string name="torch_off">Light off</string>
+    <string name="open">Open</string>
+    <string name="copy">Copy</string>
+    <string name="share">Share</string>
+    <string name="scan_again">Scan again</string>
+    <string name="copied">Copied</string>
+    <string name="opens">Opens %1$s</string>
+    <string name="no_browser">No app here can open this link</string>
+    <string name="kind">%1$s · %2$s</string>
+</resources>
