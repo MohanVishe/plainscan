@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Nothing leaves the page: scripts, styles and the decoder come from this site only, and
+       connect-src 'self' is there only so the decoder can fetch its own .wasm file. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="A small, private QR code and barcode scanner. Nothing you scan leaves your device.">
+  <title>PlainScan</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <video id="preview" muted playsinline></video>
+
+  <main id="controls">
+    <p id="status" class="status" role="status">Starting the camera…</p>
+
+    <div id="actions" class="row narrow">
+      <button id="allow-camera" class="primary" type="button" hidden>Allow camera</button>
+      <button id="pick-image" type="button">Scan an image</button>
+      <button id="torch" type="button" hidden>Light on</button>
+    </div>
+
+    <section id="result" class="narrow panel" tabindex="-1" aria-label="Result" hidden>
+      <p id="result-kind" class="muted"></p>
+      <p id="result-text"></p>
+      <p id="result-host" class="muted" hidden></p>
+      <div class="row">
+        <button id="open" class="primary" type="button">Open</button>
+        <button id="copy" type="button">Copy</button>
+        <button id="share" type="button">Share</button>
+      </div>
+      <button id="scan-again" class="quiet" type="button">Scan again</button>
+    </section>
+  </main>
+
+  <p id="toast" class="status" role="status" hidden></p>
+  <input id="file" type="file" accept="image/*" hidden>
+</body>
+</html>

@@ -1,6 +1,7 @@
 # PlainScan
 
-A small, private QR code and barcode scanner for Android.
+A small, private QR code and barcode scanner for Android, with a
+[web version](#web-version) for Windows and Linux.
 
 - One permission: the camera. No internet access, so nothing you scan leaves the phone.
 - No ads, accounts, analytics, history or Google Play services.
@@ -105,6 +106,68 @@ The `old` AVD has no SD card, so the picker has nothing to show. Make one with
 Its emulated camera service crashes on that old image, so the app correctly
 reports the camera as unavailable there; test live scanning on Android 16.
 
+## Web version
+
+`web/app/` is the same scanner as a web page that installs as an app (a PWA).
+It is written for current Chrome, Edge and Firefox on Windows and Linux, and
+tested in Chromium.
+
+- Scans live from the camera, from an image file ("Scan an image"), or from an
+  image dropped or pasted onto the page.
+- The same result card: the full address and its host in punycode before
+  anything opens, Open only for `http` and `https`, Copy, and Share where the
+  browser supports it. Escape closes the result.
+- Decoding uses [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) 3.1.7, which
+  is ZXing-C++ compiled to WebAssembly. It is pinned in `package-lock.json` and
+  served from `web/app/vendor/`, never from a CDN. Desktop Chrome on Windows and
+  Linux has no `BarcodeDetector`, so the page brings its own decoder.
+- No network requests after loading, and no analytics. The Content Security
+  Policy in `index.html` allows scripts, styles, images and `fetch` from the
+  page's own site only. `fetch` is allowed so the decoder can load its own
+  `.wasm` file. After the first visit a service worker keeps every file, so the
+  app also works offline.
+- The camera needs a secure page: `https://`, or `http://localhost`. The camera
+  turns off while the tab is hidden.
+
+| File | Does |
+|---|---|
+| `app/index.html` | The one screen and its Content Security Policy |
+| `app/app.js` | Camera, the image picker, drop and paste, the result card |
+| `app/scan.js` | Decoding, and what a result shows: its type, and whether it is a link that may be opened |
+| `app/sw.js` | The offline copy of every file. Its `VERSION` ends in a hash of them; `npm test` prints the new value after any change |
+| `tools/vendor.mjs` | Copies the pinned decoder from `node_modules` into `app/vendor/` |
+| `tools/serve.mjs` | A small static server for testing |
+
+A bare `example.com` counts as a link to `http://example.com`, as ZXing does on
+Android. The card shows the address as the browser parsed it, which is exactly
+where Open goes: `https:\\host` is shown as `https://host/`, for example.
+
+### Run and test
+
+From `web/` in Ubuntu, in Docker:
+
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -e npm_config_cache=/tmp/.npm \
+  -v "$PWD":/web -w /web node:22.23.5-bookworm-slim \
+  bash -c "npm ci && npm test"
+docker run --rm -u "$(id -u):$(id -g)" -p 3100:8080 \
+  -v "$PWD":/web -w /web node:22.23.5-bookworm-slim node tools/serve.mjs 8080
+```
+
+Then open `http://localhost:3100`. The tests draw codes with zxing-wasm's
+writer and read them back through `scan.js` with the vendored decoder. They also
+check that the vendored files match the pinned package, and that `sw.js` lists
+every file with a matching `VERSION`.
+
+To update the decoder: change the version in `package.json`, run
+`npm install && npm run vendor && npm test` in the container, and set `VERSION`
+in `sw.js` to the value the failing test prints.
+
+To publish, serve `web/app/` over HTTPS from any static host. All paths are
+relative, so a subfolder such as GitHub Pages' `/plainscan/` works.
+
 ## Licence
 
-Apache 2.0, the same as ZXing. See [LICENSE](LICENSE).
+Apache 2.0, the same as ZXing. See [LICENSE](LICENSE). The web version includes
+zxing-wasm (MIT, licence in `web/app/vendor/zxing-wasm/`), which contains
+ZXing-C++ (Apache 2.0).

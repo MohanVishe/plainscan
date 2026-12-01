@@ -35,6 +35,24 @@ Updated 2026-12-01.
 - Store texts: `store/listing.md`, `store/play-console.md`; privacy policy
   `PRIVACY.md`; icon and feature graphic in `store/`.
 
+- Web version 1.0.0 in `web/` (README, "Web version"): live camera, image
+  file, drop and paste, the same result card. zxing-wasm 3.1.7 vendored, CSP
+  with `connect-src 'self'`, service worker for offline use.
+  - 17 Node tests in Docker (`node:22.23.5-bookworm-slim`): codes drawn by
+    zxing-wasm's writer are read back through `scan.js` (QR link, punycode host,
+    `javascript:`, Wi-Fi, EAN-13 upright and turned, Data Matrix, Code 128,
+    inverted QR), link-safety cases, the vendored files against the pinned
+    package, and the service worker's file list and `VERSION` hash.
+  - The headless browser check below was a one-off run and is not in the repo.
+  - Headless Chromium 156 in Docker, with a fake camera showing a QR code:
+    read the code live, no requests outside the page's own site, no console
+    errors or CSP reports, installable (no installability errors), reloads
+    and scans offline through the service worker, Escape closes the result.
+  - Built-in browser (Chromium): drop an image, QR link with punycode host,
+    EAN-13 as a product number.
+  - Not tested: a real webcam, Firefox, Edge, and installing it from a
+    browser's menu.
+
 ## Waiting for Mohan
 
 - Yes to create the public GitHub repo `mohanvishe/plainscan` and push. The
@@ -46,8 +64,8 @@ Updated 2026-12-01.
 
 ## Next
 
-- Web version for Windows and Linux (any browser, installable as a PWA): ZXing
-  in WebAssembly, since `BarcodeDetector` is missing from desktop Chrome on
-  Windows and Linux.
+- Web version: try it with a real webcam in Chrome, Edge and Firefox. Publish
+  `web/app/` (GitHub Pages, after the repo is public), and add a web section
+  to `PRIVACY.md` first.
 - Open a scanned image shared from another app (ACTION_SEND image/*).
 - Translations.
