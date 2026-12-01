@@ -13,6 +13,7 @@ const video = $("preview");
 const status = $("status");
 const allowCamera = $("allow-camera");
 const torch = $("torch");
+const viewfinder = $("viewfinder");
 const result = $("result");
 const open = $("open");
 const share = $("share");
@@ -47,6 +48,7 @@ async function startCamera() {
   allowCamera.hidden = true;
   status.textContent = HINT;
   torch.hidden = !stream.getVideoTracks()[0].getCapabilities?.().torch;
+  viewfinder.hidden = shown !== null;
   scanFrames(stream);
 }
 
@@ -55,6 +57,7 @@ function cameraFailed(message, canAsk = false) {
   status.textContent = message;
   allowCamera.hidden = !canAsk;
   torch.hidden = true;
+  viewfinder.hidden = true;
 }
 
 /** Turns the camera off (its light too) while the page is hidden, as the app does when paused. */
@@ -62,6 +65,7 @@ function stopCamera() {
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
   video.srcObject = null;
+  viewfinder.hidden = true;
   setTorch(false);
 }
 
@@ -78,7 +82,8 @@ async function scanFrames(live) {
 
 function setTorch(on) {
   torchOn = on;
-  torch.textContent = on ? "Light off" : "Light on";
+  torch.setAttribute("aria-pressed", String(on));
+  torch.setAttribute("aria-label", on ? "Turn the light off" : "Turn the light on");
   stream?.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: on }] }).catch(() => {});
 }
 
@@ -122,9 +127,11 @@ function show(scan) {
   paused = true;
   $("result-kind").textContent = `${scan.label} · ${scan.kind}`;
   $("result-text").textContent = scan.text;
+  $("result-text").classList.toggle("link", Boolean(scan.link));
   // Links show the exact address and its site before anything can open them.
   $("result-host").hidden = !scan.host;
-  $("result-host").textContent = scan.host ? `Opens ${scan.host}` : "";
+  $("result-site").textContent = scan.host ?? "";
+  viewfinder.hidden = true;
   open.hidden = !scan.link;
   share.hidden = !navigator.share;
   status.hidden = true;
@@ -138,6 +145,7 @@ function hideResult() {
   result.hidden = true;
   status.hidden = false;
   $("actions").hidden = false;
+  viewfinder.hidden = !stream;
   paused = false;
 }
 

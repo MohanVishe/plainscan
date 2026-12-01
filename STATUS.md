@@ -1,14 +1,15 @@
 # PlainScan status
 
-Updated 2026-12-01.
+Updated 2026-12-01 (1.0.1).
 
 ## Done
 
-- Android app 1.0.0: live camera scanning, "Scan an image" through the system
+- Android app 1.0.1 (new graphite and amber look, corner marks while the
+  camera is live, monospace links, Open ignores taps through overlays): live camera scanning, "Scan an image" through the system
   picker, result card with Open (http/https only), Copy and Share.
 - minSdk 21 (Android 5.0), targetSdk 36 (Google Play's rule since 31 Aug 2026),
   compileSdk 37.
-- Release APK about 140 KB, AAB about 255 KB. Only permission: CAMERA (checked with
+- Release APK about 150 KB, AAB about 255 KB. Only permission: CAMERA (checked with
   `aapt2 dump permissions`). No AndroidX, no Play services, one dependency
   (ZXing core 3.5.4).
 - 14 JVM unit tests (codes drawn by ZXing's writers, no image files) and
@@ -53,10 +54,15 @@ Updated 2026-12-01.
   - Not tested: a real webcam, Firefox, Edge, and installing it from a
     browser's menu.
 
+- Download page `site/` and `.github/workflows/pages.yml` (actions pinned to
+  commit SHAs): publishes the page and the web version (`/app/`) to GitHub
+  Pages. Checked in the built-in browser at desktop and phone width.
+- `PRIVACY.md` covers the website and the web version.
+
 ## Waiting for Mohan
 
-- Yes to create the public GitHub repo `mohanvishe/plainscan` and push. The
-  privacy policy URL in the store listing works only after that.
+- Push the 1.0.1 commit; then the release (`PlainScan.apk`) and turning on
+  Pages (source: GitHub Actions) can go ahead.
 - Google Play developer account, identity check, and the closed test (see the
   report in the session, and `store/listing.md`).
 - Back up `~/.config/plainscan-android/` somewhere safe. Losing it means Play
@@ -64,8 +70,7 @@ Updated 2026-12-01.
 
 ## Next
 
-- Web version: try it with a real webcam in Chrome, Edge and Firefox. Publish
-  `web/app/` (GitHub Pages, after the repo is public), and add a web section
-  to `PRIVACY.md` first.
+- Web version: try it with a real webcam in Chrome, Edge and Firefox.
+- Retake `phone-3-wifi` and the tablet screenshots in the new look.
 - Open a scanned image shared from another app (ACTION_SEND image/*).
 - Translations.

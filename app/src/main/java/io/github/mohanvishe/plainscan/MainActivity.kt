@@ -9,7 +9,9 @@ import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.graphics.BitmapFactory
+import android.graphics.Typeface
 import android.hardware.display.DisplayManager
 import android.net.Uri
 import android.os.Build
@@ -18,12 +20,17 @@ import android.os.PersistableBundle
 import android.os.ext.SdkExtensions
 import android.provider.MediaStore
 import android.provider.Settings
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.view.HapticFeedbackConstants
 import android.view.TextureView
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import android.window.OnBackInvokedCallback
@@ -37,7 +44,8 @@ class MainActivity : Activity() {
     private lateinit var scanner: CameraScanner
     private lateinit var status: TextView
     private lateinit var allowCamera: Button
-    private lateinit var torch: Button
+    private lateinit var torch: ImageButton
+    private lateinit var viewfinder: View
     private lateinit var result: View
     private lateinit var resultKind: TextView
     private lateinit var resultText: TextView
@@ -47,6 +55,7 @@ class MainActivity : Activity() {
     private var shown: Scan? = null
     private var shownFormat: BarcodeFormat? = null
     private var torchOn = false
+    private var cameraLive = false
     private var askedForCamera = false
     private var backCallback: Any? = null
 
@@ -64,6 +73,7 @@ class MainActivity : Activity() {
         status = findViewById(R.id.status)
         allowCamera = findViewById(R.id.allow_camera)
         torch = findViewById(R.id.torch)
+        viewfinder = findViewById(R.id.viewfinder)
         result = findViewById(R.id.result)
         resultKind = findViewById(R.id.result_kind)
         resultText = findViewById(R.id.result_text)
@@ -79,8 +89,14 @@ class MainActivity : Activity() {
             onReady = { hasTorch ->
                 status.setText(R.string.hint)
                 torch.visibility = if (hasTorch) View.VISIBLE else View.GONE
+                setCameraLive(true)
             },
-            onFail = { status.setText(R.string.no_camera) },
+            onFail = {
+                status.setText(R.string.no_camera)
+                setTorch(false)
+                torch.visibility = View.GONE
+                setCameraLive(false)
+            },
         )
 
         allowCamera.setOnClickListener {
@@ -94,11 +110,7 @@ class MainActivity : Activity() {
             }
         }
         findViewById<View>(R.id.pick_image).setOnClickListener { pickImage() }
-        torch.setOnClickListener {
-            torchOn = !torchOn
-            torch.setText(if (torchOn) R.string.torch_off else R.string.torch_on)
-            scanner.setTorch(torchOn)
-        }
+        torch.setOnClickListener { setTorch(!torchOn) }
         open.setOnClickListener { openLink() }
         findViewById<View>(R.id.copy).setOnClickListener { copy() }
         findViewById<View>(R.id.share).setOnClickListener { share() }
@@ -131,8 +143,23 @@ class MainActivity : Activity() {
         super.onPause()
         (getSystemService(DISPLAY_SERVICE) as DisplayManager).unregisterDisplayListener(displayListener)
         scanner.stop()
-        torchOn = false
-        torch.setText(R.string.torch_on)
+        setTorch(false)
+        setCameraLive(false)
+    }
+
+    private fun setTorch(on: Boolean) {
+        torchOn = on
+        scanner.setTorch(on)
+        // On: an amber button with a dark icon, like the other primary actions.
+        torch.setBackgroundResource(if (on) R.drawable.button_round_on else R.drawable.button_round)
+        torch.imageTintList = ColorStateList.valueOf(color(if (on) R.color.on_accent else R.color.text))
+        torch.contentDescription = getString(if (on) R.string.torch_off else R.string.torch_on)
+    }
+
+    /** The corner marks show only while the camera picture is live and nothing covers it. */
+    private fun setCameraLive(live: Boolean) {
+        cameraLive = live
+        viewfinder.visibility = if (live && shown == null) View.VISIBLE else View.INVISIBLE
     }
 
     override fun onDestroy() {
@@ -234,10 +261,13 @@ class MainActivity : Activity() {
         scanner.paused = true
         resultKind.text = getString(R.string.kind, scan.format, scan.kind)
         resultText.text = scan.text
+        // Addresses in monospace, so look-alike characters are easier to tell apart.
+        resultText.typeface = if (scan.link != null) Typeface.MONOSPACE else Typeface.DEFAULT
         // Links show the exact address and its site before anything can open them.
         resultHost.visibility = if (scan.host != null) View.VISIBLE else View.GONE
-        resultHost.text = scan.host?.let { getString(R.string.opens, it) }
+        resultHost.text = scan.host?.let { opens(it) }
         open.visibility = if (scan.link != null) View.VISIBLE else View.GONE
+        viewfinder.visibility = View.INVISIBLE
         status.visibility = View.GONE
         findViewById<View>(R.id.actions).visibility = View.GONE
         result.visibility = View.VISIBLE
@@ -257,6 +287,23 @@ class MainActivity : Activity() {
         }
         backCallback = null
         scanner.paused = false
+        setCameraLive(cameraLive)
+    }
+
+    // Context.getColor is Android 6.0 and later.
+    @Suppress("DEPRECATION")
+    private fun color(id: Int): Int = resources.getColor(id)
+
+    /** "Opens example.org", with the site in bright bold text. */
+    private fun opens(host: String): CharSequence {
+        val text = SpannableStringBuilder(getString(R.string.opens, host))
+        val start = text.indexOf(host)
+        if (start >= 0) {
+            val end = start + host.length
+            text.setSpan(ForegroundColorSpan(color(R.color.text)), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            text.setSpan(StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        return text
     }
 
     // Back closes the result. Android 13 and later only call this callback

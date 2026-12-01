@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- No outside requests: no fonts, scripts or trackers from anywhere else. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1012">
+  <meta name="description" content="PlainScan: a small, private QR code and barcode scanner for Android and the browser. Camera permission only, no internet access.">
+  <title>PlainScan: private QR and barcode scanner</title>
+  <link rel="icon" href="app/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="./">
+        <span class="mark"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></span>
+        PlainScan
+      </a>
+      <nav>
+        <a href="#install">Install</a>
+        <a href="#verify">Verify</a>
+        <a href="https://github.com/MohanVishe/plainscan">Source</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pitch">
+          <h1>A QR and barcode scanner that stays on your phone</h1>
+          <p class="lead">One permission, the camera. No internet access, no ads, no accounts. Links never open until you have seen the full address.</p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/MohanVishe/plainscan/releases/latest/download/PlainScan.apk">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+              Download for Android
+            </a>
+            <a class="button" href="app/">Use it in your browser</a>
+          </div>
+          <p class="meta">Version 1.0.1 · about 150 KB · Android 5.0 and later</p>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="finder"><i></i><i></i><i></i><i></i></div>
+          <div class="card">
+            <span class="kind">QR code · Link</span>
+            <span class="url">https://www.example.org/menu</span>
+            <span class="buttons"><b>Open</b><b>Copy</b></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="facts">
+        <div><h2>Camera only</h2><p>No internet permission, so nothing you scan can leave the phone.</p></div>
+        <div><h2>You decide what opens</h2><p>See the full address and its site first. Only web links get an Open button.</p></div>
+        <div><h2>From a photo too</h2><p>Scan a screenshot or saved image through Android's own picker.</p></div>
+        <div><h2>Open source</h2><p>Apache 2.0. Read the code, build it yourself, or report a problem.</p></div>
+      </section>
+
+      <section id="install" class="split">
+        <div>
+          <h2 class="title">Install on Android</h2>
+          <p class="muted">The APK comes from this project's GitHub release. Every version is signed with the same key, so updates install over the old one.</p>
+        </div>
+        <ol class="steps">
+          <li><span>01</span><p>Tap <strong>Download for Android</strong> on your phone and open the file when it finishes.</p></li>
+          <li><span>02</span><p>If Android asks, allow your browser to install unknown apps. You can turn it off again afterwards.</p></li>
+          <li><span>03</span><p>Tap Install, open PlainScan, and allow the camera.</p></li>
+        </ol>
+      </section>
+
+      <section id="verify" class="split">
+        <div>
+          <h2 class="title">Check the download</h2>
+          <p class="muted">These should match the <a href="https://github.com/MohanVishe/plainscan/releases/latest">release page</a>. On a computer: <code>sha256sum PlainScan.apk</code> and <code>apksigner verify --print-certs PlainScan.apk</code>.</p>
+        </div>
+        <div class="hashes">
+          <div><span class="muted">APK SHA-256 (1.0.1)</span><code id="apk-sha">746cfda680a8e9b13ad0ba5ab138d35d70eeb0f11528ed6c895c1452e67ef8ba</code></div>
+          <div><span class="muted">Signing certificate SHA-256</span><code>5B:B6:E3:3A:95:A0:24:6B:F9:D6:E2:E2:B4:65:36:12:20:A3:62:8B:9B:7A:16:38:5A:43:26:9B:99:C1:FA:ED</code></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>PlainScan is free and open source under Apache 2.0. Decoding by ZXing.</span>
+      <span class="links">
+        <a href="https://github.com/MohanVishe/plainscan/blob/main/PRIVACY.md">Privacy</a>
+        <a href="https://github.com/MohanVishe/plainscan/issues">Issues</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

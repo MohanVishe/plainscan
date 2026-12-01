@@ -9,8 +9,9 @@
     <string name="reading_image">Reading the image…</string>
     <string name="nothing_found">No code found in that image</string>
     <string name="no_picker">No app here can pick images</string>
-    <string name="torch_on">Light on</string>
-    <string name="torch_off">Light off</string>
+    <string name="offline">Offline</string>
+    <string name="torch_on">Turn the light on</string>
+    <string name="torch_off">Turn the light off</string>
     <string name="open">Open</string>
     <string name="copy">Copy</string>
     <string name="share">Share</string>

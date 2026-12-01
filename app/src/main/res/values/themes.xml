@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
+    <!-- Graphite neutrals and one amber accent. -->
+    <color name="background">#FF0E1012</color>
     <color name="text">#FFF1F2F3</color>
+    <color name="text_soft">#FFD5D8DC</color>
     <color name="text_muted">#FFA9AFB6</color>
     <color name="accent">#FFF2C14E</color>
     <color name="on_accent">#FF1A1A1A</color>
     <color name="button">#FF2B3036</color>
-    <color name="panel">#F2181B1F</color>
-    <color name="scrim">#B3000000</color>
+    <color name="panel">#FF181B1F</color>
+    <color name="line">#FF2A2E33</color>
+    <color name="chip">#FF22262B</color>
     <color name="icon_background">#FF15181B</color>
 
     <style name="Theme.PlainScan" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/black</item>
+        <item name="android:windowBackground">@color/background</item>
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
@@ -20,24 +23,26 @@
     <style name="Status">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:background">@drawable/scrim</item>
         <item name="android:gravity">center</item>
-        <item name="android:paddingStart">16dp</item>
-        <item name="android:paddingEnd">16dp</item>
-        <item name="android:paddingTop">8dp</item>
-        <item name="android:paddingBottom">8dp</item>
-        <item name="android:textColor">@color/text</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:lineSpacingExtra">4sp</item>
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowRadius">8</item>
+        <item name="android:textColor">@color/text_soft</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
     <style name="Button" parent="android:Widget.Material.Button.Borderless">
         <item name="android:background">@drawable/button</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:minHeight">52dp</item>
         <item name="android:paddingStart">12dp</item>
         <item name="android:paddingEnd">12dp</item>
+        <item name="android:stateListAnimator">@null</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:textColor">@color/text</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
     <style name="Button.Primary">

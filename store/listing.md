@@ -32,7 +32,7 @@ Reads QR codes, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E,
 Code 128, Code 39, Code 93, Codabar, ITF and GS1 DataBar.
 
 Works on Android 5.0 and later, on phones, tablets and foldables, held upright
-or sideways. The app is about 140 KB.
+or sideways. The app is about 150 KB.
 
 PlainScan is free and open source under the Apache 2.0 licence. Decoding is
 done by ZXing. Source code: https://github.com/mohanvishe/plainscan

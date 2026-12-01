@@ -23,4 +23,16 @@ PlainScan collects no data. Everything it does happens on your device.
 The only permission is the camera. You can turn it off in Android's settings
 and still scan saved images.
 
+## The website and web version
+
+The download page and the web version are hosted on GitHub Pages. GitHub
+serves the files and, like any web host, receives your IP address and browser
+details when you load them; see GitHub's privacy statement. The pages
+themselves load nothing from anywhere else and have no analytics or cookies.
+
+The web version works like the app. The camera picture and any image you
+choose, drop or paste are decoded inside your browser and never uploaded. It
+keeps its own files in the browser's cache so it works offline, and stores
+nothing else.
+
 Questions: open an issue at https://github.com/mohanvishe/plainscan/issues.

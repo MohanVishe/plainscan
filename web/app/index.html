@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0e1012">
   <meta name="description" content="A small, private QR code and barcode scanner. Nothing you scan leaves your device.">
   <title>PlainScan</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -17,20 +17,42 @@
 </head>
 <body>
   <video id="preview" muted playsinline></video>
+  <div class="scrim top"></div>
+  <div class="scrim bottom"></div>
 
   <main id="controls">
+    <header class="bar narrow">
+      <span class="name">PlainScan</span>
+      <span class="offline">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Offline
+      </span>
+    </header>
+
+    <div class="space">
+      <svg id="viewfinder" viewBox="0 0 264 264" aria-hidden="true" hidden><path d="M1.5 37.5V17.5a16 16 0 0 1 16-16H37.5M226.5 1.5H246.5a16 16 0 0 1 16 16V37.5M262.5 226.5V246.5a16 16 0 0 1-16 16H226.5M37.5 262.5H17.5a16 16 0 0 1-16-16V226.5"/></svg>
+    </div>
+
     <p id="status" class="status" role="status">Starting the camera…</p>
 
     <div id="actions" class="row narrow">
       <button id="allow-camera" class="primary" type="button" hidden>Allow camera</button>
-      <button id="pick-image" type="button">Scan an image</button>
-      <button id="torch" type="button" hidden>Light on</button>
+      <button id="pick-image" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM7 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0M21 15l-5-5L5 21"/></svg>
+        Scan an image
+      </button>
+      <button id="torch" class="round" type="button" aria-label="Turn the light on" aria-pressed="false" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l-2 7h-4zM10 9v11a2 2 0 0 0 4 0V9"/></svg>
+      </button>
     </div>
 
     <section id="result" class="narrow panel" tabindex="-1" aria-label="Result" hidden>
       <p id="result-kind" class="muted"></p>
       <p id="result-text"></p>
-      <p id="result-host" class="muted" hidden></p>
+      <p id="result-host" class="chip" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span>Opens <strong id="result-site"></strong></span>
+      </p>
       <div class="row">
         <button id="open" class="primary" type="button">Open</button>
         <button id="copy" type="button">Copy</button>

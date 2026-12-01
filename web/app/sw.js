@@ -1,7 +1,7 @@
 // Keeps the app working offline. VERSION ends in a hash of the files below, so
 // any change makes a new sw.js and installed copies update. test/offline.test.mjs
 // prints the right value when it is out of date.
-const VERSION = "plainscan-1.0.0-187b74cc90";
+const VERSION = "plainscan-1.0.0-d2fd631743";
 const FILES = [
   "./",
   "index.html",

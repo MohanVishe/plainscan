@@ -9,13 +9,73 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:layout_gravity="top"
+        android:background="@drawable/scrim_top" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/scrim_bottom" />
+
     <!-- Padded by the system bars and cutouts in MainActivity. -->
     <LinearLayout
         android:id="@+id/controls"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="bottom|center_horizontal"
+        android:gravity="center_horizontal"
         android:orientation="vertical">
+
+        <io.github.mohanvishe.plainscan.NarrowLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="44dp"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/app_name"
+                android:textColor="@color/text"
+                android:textSize="17sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_lock"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:text="@string/offline"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp" />
+        </io.github.mohanvishe.plainscan.NarrowLayout>
+
+        <!-- The space between the top bar and the controls; the corner marks sit in its middle. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/viewfinder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:padding="16dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/viewfinder"
+                android:visibility="invisible" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/status"
@@ -26,7 +86,7 @@
             android:id="@+id/actions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="20dp"
             android:orientation="horizontal">
 
             <Button
@@ -34,27 +94,51 @@
                 style="@style/Button.Primary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="12dp"
                 android:layout_weight="1"
                 android:text="@string/allow_camera"
                 android:visibility="gone" />
 
-            <Button
+            <LinearLayout
                 android:id="@+id/pick_image"
-                style="@style/Button"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="52dp"
                 android:layout_weight="1"
-                android:text="@string/pick_image" />
+                android:background="@drawable/button"
+                android:clickable="true"
+                android:contentDescription="@string/pick_image"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp">
 
-            <Button
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_image" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/pick_image"
+                    android:textColor="@color/text"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <ImageButton
                 android:id="@+id/torch"
-                style="@style/Button"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:text="@string/torch_on"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/button_round"
+                android:contentDescription="@string/torch_on"
+                android:src="@drawable/ic_flashlight"
                 android:visibility="gone" />
         </io.github.mohanvishe.plainscan.NarrowLayout>
 
@@ -64,7 +148,7 @@
             android:layout_height="wrap_content"
             android:background="@drawable/panel"
             android:orientation="vertical"
-            android:padding="20dp"
+            android:padding="24dp"
             android:visibility="gone">
 
             <TextView
@@ -72,13 +156,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_muted"
-                android:textSize="14sp" />
+                android:textSize="13sp" />
 
             <!-- Shrinks to fit (weight) when the text is longer than the screen. -->
             <ScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:layout_weight="1"
                 android:fadeScrollbars="false">
 
@@ -86,16 +170,25 @@
                     android:id="@+id/result_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:lineSpacingExtra="4sp"
                     android:textColor="@color/text"
                     android:textIsSelectable="true"
-                    android:textSize="18sp" />
+                    android:textSize="16sp" />
             </ScrollView>
 
             <TextView
                 android:id="@+id/result_host"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/chip"
+                android:drawableStart="@drawable/ic_globe"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:paddingStart="14dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="12dp"
                 android:textColor="@color/text_muted"
                 android:textSize="14sp"
                 android:visibility="gone" />
@@ -103,16 +196,18 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="20dp"
                 android:orientation="horizontal">
 
+                <!-- Ignores taps while another app draws over it, so an overlay cannot trick a tap into opening a link. -->
                 <Button
                     android:id="@+id/open"
                     style="@style/Button.Primary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
+                    android:layout_weight="1.4"
+                    android:filterTouchesWhenObscured="true"
                     android:text="@string/open" />
 
                 <Button

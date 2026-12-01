@@ -10,7 +10,12 @@ A small, private QR code and barcode scanner for Android, with a
   first, then choose Open, Copy or Share. Only `http` and `https` links get an
   Open button.
 - Android 5.0 and later. Phones, tablets, foldables, both orientations, notches.
-- The APK is about 140 KB.
+- The APK is about 150 KB.
+
+**Download:** [mohanvishe.github.io/plainscan](https://mohanvishe.github.io/plainscan/)
+has the signed APK, install steps and checksums, and the web version at
+[/app/](https://mohanvishe.github.io/plainscan/app/). Every APK is also on the
+[releases page](https://github.com/MohanVishe/plainscan/releases).
 
 Reads QR, Data Matrix, Aztec, PDF417, EAN-13/8, UPC-A/E, Code 128/39/93,
 Codabar, ITF and GS1 DataBar, with [ZXing](https://github.com/zxing/zxing).
@@ -98,7 +103,7 @@ docker build -t plainscan-android-emu -f .devcontainer/emulator.Dockerfile .devc
 docker run -d --name plainscan-emu --device /dev/kvm --group-add "$(getent group kvm | cut -d: -f3)" \
   -v "$PWD/app/build/outputs/apk":/apk:ro plainscan-android-emu \
   emulator -avd phone -no-window -no-audio -camera-back virtualscene
-docker exec plainscan-emu adb install /apk/release/PlainScan-1.0.0-release.apk
+docker exec plainscan-emu adb install /apk/release/PlainScan-1.0.1-release.apk
 ```
 
 The `old` AVD has no SD card, so the picker has nothing to show. Make one with
@@ -163,8 +168,18 @@ To update the decoder: change the version in `package.json`, run
 `npm install && npm run vendor && npm test` in the container, and set `VERSION`
 in `sw.js` to the value the failing test prints.
 
-To publish, serve `web/app/` over HTTPS from any static host. All paths are
-relative, so a subfolder such as GitHub Pages' `/plainscan/` works.
+`.github/workflows/pages.yml` publishes the download page (`site/`) and the web
+version (at `/app/`) to GitHub Pages on every push to `main` that touches them.
+All paths are relative, so any static HTTPS host works too.
+
+### Releasing an APK
+
+1. Raise `appVersion` and `versionCode` in `app/build.gradle.kts`, build the
+   signed APK (Signing, above).
+2. Put its `sha256sum` and the version in `site/index.html`, commit and push.
+3. Copy the APK to `PlainScan.apk` and run
+   `gh release create v<version> PlainScan.apk`. The file name matters: the
+   download button links to `releases/latest/download/PlainScan.apk`.
 
 ## Licence
 
