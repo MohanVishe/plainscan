@@ -22,6 +22,8 @@ Codabar, ITF and GS1 DataBar, with [ZXing](https://github.com/zxing/zxing).
 
 Privacy policy: [PRIVACY.md](PRIVACY.md).
 
+**Project page:** [mohanvishe.vercel.app/projects/plainscan](https://mohanvishe.vercel.app/projects/plainscan) · more projects at [mohanvishe.vercel.app](https://mohanvishe.vercel.app)
+
 ## How it works
 
 | File | Does |
